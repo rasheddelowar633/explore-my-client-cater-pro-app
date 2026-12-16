@@ -1,12 +1,12 @@
+import HomePage from "@/components/home/HomePage";
+
 export const metadata = {
-  title: "CaterPro — Catering Service Management Platform",
+  title: "Catering Packages, Weddings & Corporate Events",
+  description:
+    "Discover verified catering partners on CaterPro. Compare featured catering packages with transparent per-person pricing, submit your event requirements, book online and pay after your event is served.",
 };
 
-export default function HomePage() {
-  return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 text-center">
-      <h1 className="font-display text-4xl font-bold text-ink">CaterPro</h1>
-      <p className="mt-4 text-muted">Loading the catering experience…</p>
-    </div>
-  );
+/** Home page — server component (metadata) that mounts the client-side landing page. */
+export default function Page() {
+  return <HomePage />;
 }

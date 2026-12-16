@@ -98,8 +98,15 @@ export default function DashboardShell({ children }) {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [prevPath, setPrevPath] = useState(pathname);
 
-  useEffect(() => setMobileOpen(false), [pathname]);
+  // Close menus on navigation (state adjusted during render)
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    setMobileOpen(false);
+    setMenuOpen(false);
+  }
+
   useEffect(() => {
     if (!loading && !user) router.replace("/login");
   }, [loading, user, router]);

@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { AlertTriangle, Home, RefreshCw } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 /** Root error boundary — friendly recovery for unexpected failures. */
 export default function GlobalError({ error, reset }) {
+  const router = useRouter();
+
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -26,7 +29,7 @@ export default function GlobalError({ error, reset }) {
         <Button size="lg" onClick={reset}>
           <RefreshCw size={16} /> Try Again
         </Button>
-        <Button size="lg" variant="secondary" onClick={() => window.location.assign("/")}>
+        <Button size="lg" variant="secondary" onClick={() => router.push("/")}>
           <Home size={16} /> Back to Home
         </Button>
       </div>

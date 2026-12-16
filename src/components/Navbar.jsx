@@ -37,11 +37,14 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
+  const [prevPath, setPrevPath] = useState(pathname);
 
-  useEffect(() => {
+  // Close open menus when the route changes (state adjusted during render)
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
     setMobileOpen(false);
     setMenuOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     const onClick = (e) => {

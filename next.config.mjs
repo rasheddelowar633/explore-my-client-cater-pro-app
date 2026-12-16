@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
+
+// The Next.js app proxies /api/* to the Express backend so the browser
+// stays same-origin (no CORS/cookie issues in any environment).
+const backendUrl = process.env.BACKEND_URL || "http://localhost:5000";
+
 const nextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
@@ -14,6 +18,21 @@ const nextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    // Package/menu images are user-provided URLs (Unsplash etc.)
+    remotePatterns: [
+      { protocol: "https", hostname: "**" },
+      { protocol: "http", hostname: "**" },
+    ],
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${backendUrl}/api/:path*`,
+      },
+    ];
   },
 };
 

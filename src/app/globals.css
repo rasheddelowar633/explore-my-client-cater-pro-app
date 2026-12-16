@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   CaterPro Design System — warm culinary identity
+   Palette: terracotta (brand) + herb green (accent) + cream
+   ============================================================ */
+
+@theme {
+  /* Brand — terracotta */
+  --color-brand-50: #fdf4f1;
+  --color-brand-100: #fae4dd;
+  --color-brand-200: #f4c7b9;
+  --color-brand-300: #eba28d;
+  --color-brand-400: #df7a5e;
+  --color-brand-500: #d05a3c;
+  --color-brand-600: #b94428;
+  --color-brand-700: #9a3720;
+  --color-brand-800: #7c2e1c;
+  --color-brand-900: #642819;
+
+  /* Accent — herb green */
+  --color-herb-50: #f2f8f4;
+  --color-herb-100: #e0efe6;
+  --color-herb-200: #c2dfce;
+  --color-herb-300: #96c7ab;
+  --color-herb-400: #67a985;
+  --color-herb-500: #458d68;
+  --color-herb-600: #327153;
+  --color-herb-700: #295b44;
+  --color-herb-800: #234a39;
+  --color-herb-900: #1e3d30;
+
+  /* Gold — small highlights */
+  --color-gold-400: #e8b563;
+  --color-gold-500: #d99a38;
+  --color-gold-600: #b87e26;
+
+  /* Surfaces & ink */
+  --color-cream: #faf7f2;
+  --color-cream-dark: #f3ede4;
+  --color-ink: #221c17;
+  --color-ink-soft: #4a423a;
+  --color-muted: #776c61;
+  --color-line: #e8e0d5;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(34, 28, 23, 0.04), 0 8px 24px rgba(34, 28, 23, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(34, 28, 23, 0.06), 0 16px 40px rgba(34, 28, 23, 0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-brand-900);
+}
+
+/* Consistent focus ring across the app */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Subtle scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand-300) transparent;
+}
+
+/* Section heading helper */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Card hover lift used across package/testimonial cards */
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-cream-dark) 25%, #ece5da 37%, var(--color-cream-dark) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+}
+@keyframes skeleton-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* Chat message entrance */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.25s ease both;
 }

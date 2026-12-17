@@ -1,6 +1,7 @@
+
 "use client";
 
-// /register — customer sign-up with validation, password strength and Google.
+// /register — customer sign-up with validation and Google.
 // `?role=manager` (partner CTA) only shows an info banner — roles are never
 // self-assigned; manager accounts are authorized by the CaterPro admin.
 
@@ -8,16 +9,14 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { Briefcase, Eye, EyeOff, Lock, Mail, Phone, User } from "lucide-react";
+import { Briefcase, Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import Button from "@/components/ui/Button";
 import { Field, Input, FormError } from "@/components/ui/Form";
 import AuthLayout from "@/components/auth/AuthLayout";
 import GoogleButton from "@/components/auth/GoogleButton";
-import PasswordStrength, { passwordChecks } from "@/components/auth/PasswordStrength";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_RE = /^[+\d][\d\s()-]{6,}$/;
 
 function AuthSkeleton() {
   return (
@@ -62,7 +61,6 @@ function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [phone, setPhone] = useState("");
   const [agree, setAgree] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
@@ -81,43 +79,46 @@ function RegisterForm() {
     const trimmedEmail = email.trim();
 
     if (!trimmedName) nextErrors.name = "Full name is required.";
-    else if (trimmedName.length < 2) nextErrors.name = "Name must be at least 2 characters.";
+    else if (trimmedName.length < 2)
+      nextErrors.name = "Name must be at least 2 characters.";
 
     if (!trimmedEmail) nextErrors.email = "Email is required.";
-    else if (!EMAIL_RE.test(trimmedEmail)) nextErrors.email = "Enter a valid email address.";
+    else if (!EMAIL_RE.test(trimmedEmail))
+      nextErrors.email = "Enter a valid email address.";
 
     if (!password) nextErrors.password = "Password is required.";
-    else if (password.length < 8) nextErrors.password = "Password must be at least 8 characters.";
-    else if (!passwordChecks(password)[0].ok)
+    else if (password.length < 8)
       nextErrors.password = "Password must be at least 8 characters.";
 
     if (!confirm) nextErrors.confirm = "Please confirm your password.";
-    else if (confirm !== password) nextErrors.confirm = "Passwords do not match.";
+    else if (confirm !== password)
+      nextErrors.confirm = "Passwords do not match.";
 
-    if (phone.trim() && !PHONE_RE.test(phone.trim()))
-      nextErrors.phone = "Enter a valid phone number (e.g. 01712345678).";
-
-    if (!agree) nextErrors.agree = "Please accept the Terms of Service to continue.";
+    if (!agree)
+      nextErrors.agree = "Please accept the Terms of Service to continue.";
 
     return nextErrors;
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
+
     const nextErrors = validate();
     setErrors(nextErrors);
     setFormError("");
+
     if (Object.keys(nextErrors).length > 0) return;
 
     setSubmitting(true);
+
     try {
       // Server assigns the default Customer role — roles can't be self-set.
       await signUp({
         name: name.trim(),
         email: email.trim(),
         password,
-        ...(phone.trim() ? { phone: phone.trim() } : {}),
       });
+
       toast.success("Account created — welcome to CaterPro!");
       router.push("/dashboard");
     } catch (err) {
@@ -132,11 +133,13 @@ function RegisterForm() {
   async function handleGoogle() {
     setFormError("");
     setGoogleBusy(true);
+
     try {
       await signInWithGoogle();
     } catch (err) {
       const message =
         err?.message || "Google sign-up isn't configured yet. Please use the form instead.";
+
       setFormError(message);
       toast.error(message);
       setGoogleBusy(false);
@@ -168,6 +171,7 @@ function RegisterForm() {
               className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
+
             <Input
               id="reg-name"
               name="name"
@@ -191,6 +195,7 @@ function RegisterForm() {
               className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
+
             <Input
               id="reg-email"
               name="email"
@@ -214,12 +219,13 @@ function RegisterForm() {
               className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
+
             <Input
               id="reg-password"
               name="password"
               type={showPassword ? "text" : "password"}
               autoComplete="new-password"
-              placeholder="Min. 8 characters"
+              placeholder="Enter your password"
               className="pl-10 pr-11"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -227,6 +233,7 @@ function RegisterForm() {
               disabled={submitting}
               required
             />
+
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
@@ -237,16 +244,21 @@ function RegisterForm() {
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
-          <PasswordStrength password={password} />
         </Field>
 
-        <Field label="Confirm password" htmlFor="reg-confirm" error={errors.confirm} required>
+        <Field
+          label="Confirm password"
+          htmlFor="reg-confirm"
+          error={errors.confirm}
+          required
+        >
           <div className="relative">
             <Lock
               size={16}
               className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
+
             <Input
               id="reg-confirm"
               name="confirm"
@@ -259,33 +271,6 @@ function RegisterForm() {
               invalid={!!errors.confirm}
               disabled={submitting}
               required
-            />
-          </div>
-        </Field>
-
-        <Field
-          label="Phone"
-          htmlFor="reg-phone"
-          hint="optional"
-          error={errors.phone}
-        >
-          <div className="relative">
-            <Phone
-              size={16}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
-              aria-hidden="true"
-            />
-            <Input
-              id="reg-phone"
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              placeholder="01712345678"
-              className="pl-10"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              invalid={!!errors.phone}
-              disabled={submitting}
             />
           </div>
         </Field>
@@ -304,12 +289,14 @@ function RegisterForm() {
               className="mt-0.5 h-4 w-4 shrink-0 rounded border-line accent-brand-600"
               aria-describedby={errors.agree ? "reg-terms-error" : undefined}
             />
+
             <span>
               I agree to the CaterPro{" "}
               <span className="font-medium text-ink">Terms of Service</span> and{" "}
               <span className="font-medium text-ink">Privacy Policy</span>.
             </span>
           </label>
+
           {errors.agree && (
             <p id="reg-terms-error" className="mt-1.5 text-xs text-red-600">
               {errors.agree}
@@ -327,7 +314,11 @@ function RegisterForm() {
           <span className="h-px flex-1 bg-line" />
         </div>
 
-        <GoogleButton onClick={handleGoogle} loading={googleBusy} label="Sign up with Google" />
+        <GoogleButton
+          onClick={handleGoogle}
+          loading={googleBusy}
+          label="Sign up with Google"
+        />
       </form>
     </AuthLayout>
   );

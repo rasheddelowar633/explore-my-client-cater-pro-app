@@ -16,6 +16,7 @@ export const NAV_CONFIG = {
     { href: "/dashboard/customer", label: "Overview", icon: LayoutDashboard, exact: true },
     { href: "/dashboard/customer/packages", label: "Explore Packages", icon: Package },
     { href: "/dashboard/customer/bookings", label: "My Bookings", icon: CalendarCheck },
+    { href: "/dashboard/customer/payments", label: "Payments", icon: Wallet },
     { href: "/dashboard/customer/profile", label: "Profile", icon: UserRound },
   ],
   manager: [

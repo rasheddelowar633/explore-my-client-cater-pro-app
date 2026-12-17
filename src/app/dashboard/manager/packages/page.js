@@ -114,7 +114,7 @@ export default function ManagerPackagesPage() {
     if (!deleting) return;
     setDeletePending(true);
     try {
-      const res = await del(`/manager/packages/${deleting._id}`);
+      const res = await del(`/manager/packages/${deleting.id || deleting._id}`);
       if (res?.softDeleted) {
         toast.warning("Package archived — it has existing bookings");
       } else {
@@ -211,7 +211,7 @@ export default function ManagerPackagesPage() {
 
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {packages.map((pkg) => (
-              <Card key={pkg._id} hover className="flex flex-col overflow-hidden">
+              <Card key={pkg.id || pkg._id} hover className="flex flex-col overflow-hidden">
                 <div className="relative h-44 bg-cream-dark">
                   {pkg.image ? (
                     // eslint-disable-next-line @next/next/no-img-element

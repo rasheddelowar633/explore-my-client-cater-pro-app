@@ -15,7 +15,7 @@ export default function PackageCard({ pkg, className = "", footer }) {
   if (!pkg) return null;
   return (
     <Card hover className={cn("flex flex-col overflow-hidden h-full", className)}>
-      <Link href={`/packages/${pkg._id}`} className="relative block overflow-hidden">
+      <Link href={`/packages/${pkg.id || pkg._id}`} className="relative block overflow-hidden">
         <div className="aspect-[16/10] bg-cream-dark">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -36,7 +36,7 @@ export default function PackageCard({ pkg, className = "", footer }) {
       </Link>
 
       <div className="flex flex-col flex-1 p-5">
-        <Link href={`/packages/${pkg._id}`}>
+        <Link href={`/packages/${pkg.id || pkg._id}`}>
           <h3 className="font-display text-lg font-semibold text-ink leading-snug hover:text-brand-700 transition-colors line-clamp-1">
             {pkg.name}
           </h3>
@@ -61,7 +61,7 @@ export default function PackageCard({ pkg, className = "", footer }) {
             <p className="text-[11px] uppercase tracking-wide text-muted">Per person</p>
             <p className="font-display text-xl font-bold text-ink">{formatBDT(pkg.pricePerPerson)}</p>
           </div>
-          <Link href={`/packages/${pkg._id}`}>
+          <Link href={`/packages/${pkg.id || pkg._id}`}>
             <Button size="sm" variant="secondary">
               View Details <ArrowRight size={14} />
             </Button>

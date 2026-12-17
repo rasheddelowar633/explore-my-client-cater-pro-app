@@ -138,7 +138,7 @@ export default function PackageFormModal({ open, pkg, onClose, onSuccess }) {
       return;
     }
 
-    const selectedCategory = categories.find((c) => c._id === form.categoryId);
+    const selectedCategory = categories.find((c) => (c.id || c._id) === form.categoryId);
     const payload = {
       name: form.name.trim(),
       description: form.description.trim(),
@@ -161,7 +161,7 @@ export default function PackageFormModal({ open, pkg, onClose, onSuccess }) {
     setPending(true);
     try {
       if (isEdit) {
-        await put(`/manager/packages/${pkg._id}`, payload);
+        await put(`/manager/packages/${pkg.id || pkg._id}`, payload);
         toast.success("Package updated");
       } else {
         await post("/manager/packages", payload);
@@ -231,7 +231,7 @@ export default function PackageFormModal({ open, pkg, onClose, onSuccess }) {
               >
                 <option value="">Select a category</option>
                 {categories.map((c) => (
-                  <option key={c._id} value={c._id}>
+                  <option key={c.id || c._id} value={c.id || c._id}>
                     {c.name}
                   </option>
                 ))}

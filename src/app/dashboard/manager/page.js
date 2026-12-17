@@ -215,7 +215,7 @@ export default function ManagerOverviewPage() {
                 ) : requests.length ? (
                   <ul className="divide-y divide-line">
                     {requests.map((b) => (
-                      <li key={b._id} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
+                      <li key={b.id || b._id} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
                         <div className="min-w-0 flex-1">
                           <p className="text-sm font-medium text-ink truncate">{b.customerName || "Customer"}</p>
                           <p className="text-xs text-muted truncate">

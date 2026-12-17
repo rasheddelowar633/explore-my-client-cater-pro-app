@@ -23,7 +23,7 @@ export default function RejectBookingModal({ open, booking, onClose, onRejected 
     setPending(true);
     try {
       const body = reason.trim() ? { reason: reason.trim() } : {};
-      await patch(`/manager/bookings/${booking._id}/reject`, body);
+      await patch(`/manager/bookings/${booking.id || booking._id}/reject`, body);
       toast.success("Booking rejected");
       onRejected?.();
       onClose();
